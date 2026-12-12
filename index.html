@@ -1,0 +1,760 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Monte Kids — частный Монтессори-сад в Уральске</title>
+  <meta name="description" content="Пространство счастливого детства в Уральске. Знакомьтесь с педагогикой Монтессори, группами для детей от 1,5 до 6 лет и распорядком дня в Monte Kids.">
+  <meta name="theme-color" content="#e5eeea">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/monte-icon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body id="top">
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <clipPath id="photo" clipPathUnits="objectBoundingBox">
+        <path d="M.041 .428 C.08 .338 .068 .258 .151 .167 C.23 .08 .325 .099 .415 .052 C.541 -.013 .69 -.028 .79 .071 C.852 .133 .85 .193 .917 .278 C1.013 .399 1.027 .546 .952 .684 C.903 .773 .908 .867 .794 .929 C.684 .989 .578 .958 .422 .989 C.267 1.025 .119 .926 .102 .807 C.09 .725 .052 .708 .024 .636 C-.005 .562 -.003 .527 .041 .428Z"/>
+      </clipPath>
+      <symbol id="pin" viewBox="0 0 24 24">
+        <path d="M20 10c0 5.7-8 12-8 12S4 15.7 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/>
+      </symbol>
+      <symbol id="calendar" viewBox="0 0 24 24">
+        <rect x="3" y="5" width="18" height="16" rx="4"/><path d="M3 10h18M8 3v4m8-4v4M8 14h.2m3.8 0h.2m3.8 0h.2M8 17.5h.2m3.8 0h.2"/>
+      </symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+      <symbol id="heart" viewBox="0 0 76 72">
+        <path d="M39 64C30 55 1 33 7 14 11 2 30 2 36 24 39 13 52 3 63 9 80 20 62 44 39 64Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="7"/>
+      </symbol>
+      <symbol id="star" viewBox="0 0 100 96">
+        <path d="M44 7Q52-6 58 8L69 29 91 33Q105 35 94 46L77 62 80 84Q82 100 67 92L48 82 25 93Q12 99 16 84L20 62 4 45Q-5 33 11 32L33 29Z" fill="currentColor"/>
+      </symbol>
+      <symbol id="cloud" viewBox="0 0 202 87">
+        <path d="M24 84C-7 82-6 39 30 39 34 11 59 7 75 15 113-22 157 13 156 41 201 30 217 82 180 83 124 86 64 85 24 84Z" fill="white"/>
+      </symbol>
+      <symbol id="wave" viewBox="0 0 1440 96" preserveAspectRatio="none">
+        <path d="M0 32C127-4 187 15 289 42S459 98 626 54C784 13 878 26 989 49S1166 82 1276 44C1360 15 1394 8 1440 11V96H0Z" fill="currentColor"/>
+      </symbol>
+    </defs>
+  </svg>
+  <a href="#main" class="skip">К основному содержанию</a>
+  <header class="header">
+    <div class="toolbar">
+      <div class="wrap utilities">
+        <button data-open="official" aria-label="Сведения и документы">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8m-8 4h5"/></svg>
+          <span>Сведения и документы</span><span class="short">Документы</span>
+        </button>
+        <button data-open="search" aria-label="Поиск по сайту">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
+          <span>Поиск по сайту</span>
+        </button>
+        <button id="reading" aria-label="Версия для слабовидящих" aria-pressed="false">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12c5-10 15-10 20 0-5 10-15 10-20 0Z"/><circle cx="12" cy="12" r="3"/></svg>
+          <span>Версия для слабовидящих</span>
+        </button>
+        <div class="languages" role="group" aria-label="Язык сайта">
+          <button lang="kk" data-language="kk" aria-label="Қаз — Қазақша" aria-pressed="false">Қаз</button>
+          <button lang="ru" data-language="ru" aria-label="Рус — Русский" aria-pressed="true">Рус</button>
+        </div>
+      </div>
+    </div>
+    <div class="wrap nav-wrap">
+      <a class="brand" href="#top" aria-label="Monte Kids, на главную">
+        <img src="assets/monte-kids.jpg" alt="Monte Kids" width="150" height="150">
+      </a>
+      <nav id="navigation" aria-label="Главное меню">
+        <a href="#about">О нас</a>
+        <a href="#method">Методика</a>
+        <a href="#groups">Группы</a>
+        <a href="#life">Жизнь в саду</a>
+        <a href="#teachers">Педагоги</a>
+        <a href="#parents">Родителям</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <button class="btn header-cta" data-book aria-label="На экскурсию"><svg class="icon" aria-hidden="true"><use href="#calendar"/></svg><span>На экскурсию</span></button>
+      <button class="menu-btn" aria-controls="navigation" aria-expanded="false" aria-label="Открыть меню"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <svg class="cloud first" aria-hidden="true"><use href="#cloud"/></svg>
+      <svg class="cloud second" aria-hidden="true"><use href="#cloud"/></svg>
+      <div class="wrap hero-inner">
+        <div class="intro">
+          <a class="location" href="#contacts"><svg class="icon" aria-hidden="true"><use href="#pin"/></svg><span>Монтессори-сад в&nbsp;Уральске</span><span class="age">1,5–6 лет</span></a>
+          <h1 id="hero-title">Пространство<br><span>счастливого</span><br><span class="last-word">детства<svg class="underline" viewBox="0 0 308 28" aria-hidden="true" preserveAspectRatio="none"><path d="M5 21Q133-9 302 14" fill="none" stroke="#d2ab75" stroke-linecap="round" stroke-width="10"/></svg><svg class="heart" aria-hidden="true"><use href="#heart"/></svg></span></h1>
+          <p>Место, где ребёнок растёт самостоятельным, уверенным и&nbsp;открытым миру.</p>
+          <div class="actions">
+            <button class="btn" data-book><svg class="icon" aria-hidden="true"><use href="#calendar"/></svg>Записаться на экскурсию</button>
+            <a class="btn light" href="#about">О нашем саде<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
+          </div>
+        </div>
+        <div class="hero-art">
+          <img class="hero-photo" src="assets/images/cylinders.webp" srcset="assets/images/cylinders-480.webp 480w, assets/images/cylinders.webp 1100w" sizes="(max-width: 760px) min(89.6vw, 562px), (max-width: 920px) 61vw, (max-width: 1020px) 56.2vw, min(48.8vw, 737px)" alt="Мальчик строит башню из жёлтых цилиндров" fetchpriority="high" width="1100" height="1467">
+          <img class="sun" src="assets/sun.svg" alt="">
+          <img class="plant" src="assets/plant.svg" alt="">
+          <img class="plane" src="assets/plane.svg" alt="">
+          <svg class="rays" viewBox="0 0 74 70" aria-hidden="true"><path d="m7 34 8-26m15 36L57 17M44 62l24-6" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round"/></svg>
+        </div>
+      </div>
+      <svg class="wave" aria-hidden="true" preserveAspectRatio="none"><use href="#wave"/></svg>
+    </section>
+
+    <ul class="wrap facts" aria-label="Коротко о Monte Kids">
+      <li>
+        <svg aria-hidden="true" viewBox="0 0 80 80">
+          <path fill="#f5ecdc" d="M75 44C75 64 60 78 38 77S1 61 4 38 22 2 42 4 76 22 75 44Z"/>
+          <g transform="rotate(-7 40 40)">
+          <rect x="35" y="15" width="9" height="43" rx="4" fill="#be9572"/>
+          <rect x="17" y="49" width="46" height="12" rx="6" fill="#719584"/>
+          <rect x="21" y="38" width="38" height="11" rx="5.5" fill="#547969"/>
+          <rect x="25" y="27" width="30" height="11" rx="5.5" fill="#c6a07c"/>
+          <circle cx="40" cy="20" r="8" fill="#dbbd98"/>
+          </g>
+        </svg>
+        <div><strong><a href="#groups">От 1,5 до 6 лет</a></strong><span>Две возрастные группы</span></div>
+      </li>
+      <li>
+        <svg aria-hidden="true" viewBox="0 0 80 80">
+          <path fill="#e3ece6" d="M76 43C75 64 57 79 35 76S0 57 5 33 26 1 48 4 78 24 76 43Z"/>
+          <path d="M40 43Q35 10 64 16Q66 43 40 43" fill="#4b7161"/>
+          <path d="M41 50Q16 53 15 26Q44 23 41 50" fill="#759887"/>
+          <path d="M40 61Q38 36 51 30M40 52Q35 42 27 38" stroke="#284b3e" fill="none" stroke-width="3.3" stroke-linecap="round"/>
+          <path d="M26 63Q40 51 54 63" fill="#2d5244"/>
+        </svg>
+        <div><strong><a href="#method">Метод Монтессори</a></strong><span>Развитие в своём темпе</span></div>
+      </li>
+      <li>
+        <svg aria-hidden="true" viewBox="0 0 80 80">
+          <path fill="#f0f5f1" d="M77 45Q74 79 39 77C21 76 3 65 3 40S20 1 43 4 79 23 77 45Z"/>
+          <path d="M47 31C70 30 71 50 60 56L62 64 52 58C31 61 27 41 39 34Z" fill="#9bb8a8"/>
+          <path d="M34 17C61 17 60 50 34 50H30L18 57 20 46C9 38 12 17 34 17" fill="#769a88"/>
+          <g fill="white"><circle cx="25" cy="34" r="2.6"/><circle cx="34" cy="34" r="2.6"/><circle cx="43" cy="34" r="2.6"/></g>
+        </svg>
+        <div><strong><a href="#languages">Занятия языками</a></strong><span>Казахский и английский</span></div>
+      </li>
+      <li>
+        <svg aria-hidden="true" viewBox="0 0 80 80">
+          <path fill="#f8f2e5" d="M76 36Q79 74 42 77C19 79 6 64 4 44S16 6 38 4 74 16 76 36Z"/>
+          <path d="M41 35Q41 24 34 17" stroke="#9d6e4e" stroke-width="3.6" stroke-linecap="round" fill="none"/>
+          <path d="M41 27Q42 14 58 15Q57 28 41 27" fill="#5b806f"/>
+          <path d="M40 31C60 21 67 38 59 54S45 61 40 61 26 70 20 49 27 23 40 31Z" fill="#dbbd98"/>
+          <path d="M31 35Q25 37 26 44" fill="none" stroke="#ebdac1" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+        <div><strong><a href="#meals">4-разовое питание</a></strong><span>Меню для дошкольников</span></div>
+      </li>
+    </ul>
+    <section class="wrap split about section" id="about">
+      <div class="frame">
+        <img loading="lazy" src="assets/images/class.webp" srcset="assets/images/class-480.webp 480w, assets/images/class.webp 1012w" sizes="(max-width: 760px) min(calc(93vw - 18px), 572px), (max-width: 1100px) calc(52vw - 24px), min(calc(49vw - 28px), 710px)" width="1012" height="1800" alt="Педагог и ребёнок составляют слова из букв на коврике">
+        <svg class="star" aria-hidden="true"><use href="#star"/></svg>
+      </div>
+      <div class="copy">
+        <span class="kicker">О нас</span>
+        <h2><span lang="ru">Добро пожаловать<br>в <em>Monte Kids!</em></span><span lang="kk"><em>Monte Kids</em> балабақшасына қош келдіңіз!</span></h2>
+        <p>Monte Kids — частный детский сад в Уральске. Наша работа строится на принципах педагогики Марии Монтессори и уважении к каждому ребёнку.</p>
+        <p>Здесь дети сами выбирают занятия, пробуют новое и делают собственные открытия. Мы не торопим их и не сравниваем друг с другом. У каждого есть время освоить то, что ему интересно.</p>
+        <button class="btn soft" data-open="values">Ценности Monte Kids</button>
+      </div>
+    </section>
+
+    <section class="method section" id="method">
+      <svg class="wave reverse" aria-hidden="true" preserveAspectRatio="none"><use href="#wave"/></svg>
+      <div class="wrap split">
+        <div class="copy">
+          <span class="kicker">Методика Монтессори</span>
+          <h2>«Помоги мне сделать это <em>самому»</em></h2>
+          <p>В этих словах — главный принцип педагогики Марии Монтессори. Дети учатся, когда наблюдают, пробуют и повторяют действия сами.</p>
+          <p>Например, ребёнок может сам налить воду из небольшого кувшина. Если вода пролилась, рядом есть салфетка. Педагог покажет, как ею пользоваться, и даст ребёнку попробовать ещё раз.</p>
+          <img class="method-art" src="assets/blocks.svg" alt="" loading="lazy">
+        </div>
+        <div class="explore">
+          <div class="switch" role="group" aria-label="Что посмотреть о методике">
+            <button aria-pressed="true" aria-controls="principles">Принципы</button>
+            <button aria-pressed="false" aria-controls="activities">Направления</button>
+          </div>
+          <div class="folds" id="principles">
+            <details name="principles" open>
+              <summary>Свобода выбора</summary>
+              <p>Ребёнок самостоятельно выбирает занятие из доступных ему материалов и учится распоряжаться своим временем.</p>
+            </details>
+            <details name="principles">
+              <summary>Подготовленная среда</summary>
+              <p>Полки, мебель и материалы доступны детям. Ребёнок может сам взять поднос с заданием, найти удобное место для работы и вернуть всё на полку.</p>
+            </details>
+            <details name="principles">
+              <summary>Обучение через опыт</summary>
+              <p>Новые понятия дети осваивают на практике. Например, собирая башню из кубиков разной величины, они учатся сравнивать размеры.</p>
+            </details>
+            <details name="principles">
+              <summary>Индивидуальный темп</summary>
+              <p>Каждый ребёнок развивается по-своему. Одно и то же упражнение можно повторять столько раз, сколько нужно, чтобы освоиться и почувствовать уверенность.</p>
+            </details>
+            <details name="principles">
+              <summary>Свобода и ответственность</summary>
+              <p>Дети учатся делать выбор, соблюдать общие правила, беречь материалы, убирать за собой и уважать работу других.</p>
+            </details>
+          </div>
+          <div class="folds" id="activities" hidden>
+            <details name="activities" open>
+              <summary>Практическая жизнь</summary>
+              <p>Накрываем на стол, выжимаем апельсиновый сок и печём булочки. Так дети развивают координацию, внимание и самостоятельность.</p>
+            </details>
+            <details name="activities">
+              <summary>Сенсорное развитие</summary>
+              <p>Сравниваем предметы по форме, цвету, размеру, весу и текстуре. Через прикосновение и наблюдение учимся замечать различия.</p>
+            </details>
+            <details name="activities">
+              <summary>Математика</summary>
+              <p>На доске Сегена составляем числа из десятков и единиц. Рядом выкладываем столько же бусин.</p>
+            </details>
+            <details name="activities">
+              <summary>Развитие речи и языка</summary>
+              <p>Пополняем словарный запас, учимся рассказывать, знакомимся со звуками и буквами. К чтению и письму переходим, когда ребёнок готов.</p>
+            </details>
+            <details name="activities">
+              <summary>Культурное развитие</summary>
+              <p>Изучаем природу, географию и историю. Узнаём, как живут люди в разных странах и чем интересны их традиции.</p>
+            </details>
+            <details name="activities">
+              <summary>Творчество и движение</summary>
+              <p>Рисуем, слушаем музыку, танцуем и играем. Дети осваивают новые движения, чувствуют ритм и находят способы выразить свои идеи.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section groups" id="groups">
+      <div class="center-title">
+        <span class="kicker">Наши группы</span>
+        <h2>Пространство для <em>каждого возраста</em></h2>
+        <p>Младшие учатся у старших, а старшие помогают малышам.</p>
+        <div class="age-picker" role="group" aria-label="Группа по возрасту" hidden>
+          <button aria-pressed="true" data-age="all">Все группы</button>
+          <button aria-pressed="false" data-age="junior">1,5–3 года</button>
+          <button aria-pressed="false" data-age="senior">3–6 лет</button>
+        </div>
+        <p class="age-note"><strong>Ребёнку три года?</strong> На экскурсии покажем обе группы. Выбирать заранее не обязательно.</p>
+      </div>
+      <div class="group-grid">
+        <article class="group young" id="junior">
+          <div class="group-pic">
+            <img loading="lazy" src="assets/images/orange.webp" srcset="assets/images/orange-480.webp 480w, assets/images/orange.webp 1012w" sizes="(max-width: 760px) min(90vw, 570px), (max-width: 1200px) 43.5vw, min(42.3vw, 638px)" width="1012" height="1800" alt="Малыш выжимает апельсиновый сок">
+            <span id="junior-age">1,5–3 года</span>
+          </div>
+          <div class="group-info">
+            <h3>Младшая группа</h3>
+            <p>Первые шаги к самостоятельности. Ребёнок постепенно привыкает к новой обстановке, знакомится со взрослыми и другими детьми.</p>
+            <details>
+              <summary id="junior-info" aria-labelledby="junior-info junior-age">Чем занимаются дети</summary>
+              <ul class="check-list">
+                <li>Развивают речь и учатся общаться</li>
+                <li>Осваивают навыки повседневной жизни</li>
+                <li>Учатся координировать движения</li>
+                <li>Различают формы, цвета, размеры и звуки</li>
+                <li>Пробуют самостоятельно одеваться и убирать за собой</li>
+                <li>Знакомятся с окружающим миром</li>
+              </ul>
+            </details>
+            <button class="btn" data-book="junior" id="junior-book" aria-labelledby="junior-book junior-age">Записаться на экскурсию</button>
+          </div>
+        </article>
+        <article class="group older" id="senior">
+          <div class="group-pic">
+            <img loading="lazy" src="assets/images/beads.webp" srcset="assets/images/beads-480.webp 480w, assets/images/beads.webp 1012w" sizes="(max-width: 760px) min(90vw, 570px), (max-width: 1200px) 43.5vw, min(42.3vw, 638px)" width="1012" height="1800" alt="Ребёнок считает с помощью золотых бусин">
+            <span id="senior-age">3–6 лет</span>
+          </div>
+          <div class="group-info">
+            <h3>Группа Montessori</h3>
+            <p>Дети выбирают Монтессори-материалы, учатся сосредотачиваться, планировать свою работу и доводить начатое до конца.</p>
+            <details>
+              <summary id="senior-info" aria-labelledby="senior-info senior-age">Чем занимаются дети</summary>
+              <ul class="check-list">
+                <li>Развивают практические и сенсорные навыки</li>
+                <li>Знакомятся с математикой</li>
+                <li>Развивают речь, осваивают чтение и письмо</li>
+                <li>Изучают природу и культуру</li>
+                <li>Учатся договариваться и работать вместе</li>
+                <li>Готовятся к школе в своём темпе</li>
+              </ul>
+            </details>
+            <button class="btn" data-book="senior" id="senior-book" aria-labelledby="senior-book senior-age">Записаться на экскурсию</button>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section class="life section" id="life">
+      <div class="wrap split">
+        <div class="copy">
+          <span class="kicker">Жизнь в Monte Kids</span>
+          <h2>Каждый день наполнен <em>открытиями</em></h2>
+          <p>В распорядке дня есть время для самостоятельной работы, общения со сверстниками, движения и отдыха.</p>
+          <ol class="day">
+            <li>
+              <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 23h26M8 28h16M6 18a10 10 0 0 1 20 0Z" fill="#d8ac6c"/><path d="M2 19h28M8 24h16M16 2v3M4 7l2 2m22-2-2 2" stroke="#a97857"/></svg>
+              <h3>Утро в саду</h3>
+              <p>На утреннем круге здороваемся и обсуждаем планы. После завтрака каждый выбирает материал для работы.</p>
+            </li>
+            <li>
+              <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M10 23V9l16-5v15M10 14l16-5" stroke="#5e8372"/><g fill="#7ea18f"><circle cx="6.5" cy="24" r="5"/><circle cx="22.5" cy="20" r="5"/></g></svg>
+              <h3 id="languages" tabindex="-1">Языки и творчество</h3>
+              <p>В программе есть занятия казахским и английским языками, музыка и творчество. Старшие воспитанники также готовятся к школе.</p>
+            </li>
+            <li>
+              <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M15 27C4 27 3 19 3 12c9 1 16 6 12 15M15 21C12 9 21 4 29 3Q30 21 15 21" fill="#4f7565"/><path d="M15 30q-1-12 7-18m-7 14-5-6" stroke="#2a4d40"/></svg>
+              <h3>Прогулки и движение</h3>
+              <p>Каждый день выделяем время для прогулок и активных игр. На занятиях хореографией развиваем чувство ритма и координацию.</p>
+            </li>
+            <li>
+              <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M15 3C-5 7 2 34 21 28q6-2 8-10C17 22 10 13 15 3" fill="#739786"/><path d="m24 2 2 5 5 2-5 2-2 5-2-5-5-2 5-2Z" fill="#cca884"/></svg>
+              <h3 id="meals" tabindex="-1">Питание и дневной отдых</h3>
+              <p>В саду четырёхразовое питание. Меню составляем с учётом потребностей дошкольников. Днём дети отдыхают и восстанавливают силы.</p>
+            </li>
+          </ol>
+        </div>
+        <div class="collage">
+          <img loading="lazy" class="art" src="assets/images/craft.webp" srcset="assets/images/craft-480.webp 480w, assets/images/craft.webp 1012w" sizes="(max-width: 760px) min(calc(75.14vw - 18px), 458px), min(calc(40vw - 22px), 540px)" width="1012" height="1800" alt="Девочка делает аппликацию">
+          <img loading="lazy" class="garden" src="assets/images/baking.webp" srcset="assets/images/baking-480.webp 480w, assets/images/baking.webp 1012w" sizes="(max-width: 760px) min(calc(75.14vw - 18px), 458px), min(calc(40vw - 22px), 540px)" width="1012" height="1800" alt="Дети в поварских колпаках наполняют формочки">
+          <svg class="heart" aria-hidden="true"><use href="#heart"/></svg>
+          <img class="plane" src="assets/plane.svg" alt="" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section" id="gallery">
+      <div class="album-head"><h2>Наши будни в кадре</h2><div class="album-nav"><button type="button" aria-label="Предыдущее фото">←</button><button type="button" aria-label="Следующее фото">→</button></div></div>
+      <div class="album-strip">
+        <button type="button" aria-haspopup="dialog"><img loading="lazy" src="assets/images/tower.webp" width="760" height="1013" alt=""><span>Строим розовую башню</span></button>
+        <button type="button" aria-haspopup="dialog"><img loading="lazy" src="assets/images/letters.webp" width="760" height="1352" alt=""><span>Знакомимся с буквами</span></button>
+        <button type="button" aria-haspopup="dialog"><img loading="lazy" src="assets/images/kitchen.webp" width="760" height="1352" alt=""><span>Замешиваем тесто</span></button>
+        <button type="button" aria-haspopup="dialog"><img loading="lazy" src="assets/images/shapes.webp" width="760" height="1352" alt=""><span>Собираем фигуры</span></button>
+        <button type="button" aria-haspopup="dialog"><img loading="lazy" src="assets/images/balance.webp" width="760" height="1350" alt=""><span>Учимся держать равновесие</span></button>
+        <button type="button" aria-haspopup="dialog"><img loading="lazy" src="assets/images/triangles.webp" width="760" height="1352" alt=""><span>Складываем треугольники</span></button>
+        <button type="button" aria-haspopup="dialog"><img loading="lazy" src="assets/images/count.webp" width="760" height="1352" alt=""><span>Считаем на счётах</span></button>
+        <button type="button" aria-haspopup="dialog"><img loading="lazy" src="assets/images/shelf.webp" width="760" height="1352" alt=""><span>Всё для ухода за собой</span></button>
+        <button type="button" aria-haspopup="dialog"><img loading="lazy" src="assets/images/circles.webp" width="760" height="1350" alt=""><span>Сравниваем круги</span></button>
+        <button type="button" aria-haspopup="dialog"><img loading="lazy" src="assets/images/tools.webp" width="760" height="1352" alt=""><span>Чистим обувь щёткой</span></button>
+        <button type="button" aria-haspopup="dialog"><img loading="lazy" src="assets/images/tea.webp" width="760" height="1352" alt=""><span>Посуда для чаепития</span></button>
+        <button type="button" aria-haspopup="dialog"><img loading="lazy" src="assets/images/reading.webp" width="760" height="1352" alt=""><span>Листаем книгу</span></button>
+      </div>
+      <div class="film-links"><h3>Видео из Instagram</h3>
+        <a href="https://www.instagram.com/monte_kids_uralsk/reel/DahNSest0D6/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 3v14l12-7z"/></svg>Видеоэкскурсия</a>
+        <a href="https://www.instagram.com/monte_kids_uralsk/reel/DfbmoJRt9Rl/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 3v14l12-7z"/></svg>Знакомство с числами</a>
+        <a href="https://www.instagram.com/monte_kids_uralsk/reel/Deg1g_Pt6Hs/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 3v14l12-7z"/></svg>Поход в библиотеку</a>
+        <a href="https://www.instagram.com/monte_kids_uralsk/reel/DaAD1AHtAuJ/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 3v14l12-7z"/></svg>Готовим пиццу</a>
+      </div>
+    </section>
+
+    <section class="wrap split section teachers" id="teachers">
+      <div class="portrait">
+        <img loading="lazy" src="assets/images/together.webp" srcset="assets/images/together-480.webp 480w, assets/images/together.webp 1100w" sizes="(max-width: 760px) min(104.02vw, 659px), (max-width: 1100px) 55.5vw, min(52.4vw, 786px)" width="1100" height="1467" alt="Педагог и девочка работают с деревянными цилиндрами">
+        <img class="plant" src="assets/plant.svg" alt="" loading="lazy">
+      </div>
+      <div class="copy">
+        <span class="kicker">Наши педагоги</span>
+        <h2><span lang="ru">Команда <em>Monte Kids</em></span><span lang="kk"><em>Monte Kids</em> ұжымы</span></h2>
+        <p>Педагог в Монтессори-классе внимательно наблюдает за ребёнком. Он замечает, когда нужна помощь, а когда стоит дать время найти собственное решение.</p>
+        <p>Наши педагоги прошли подготовку по методу Монтессори и продолжают учиться вместе с детьми.</p>
+        <p>В течение дня вся команда сада заботится о здоровье детей, их питании, творческом развитии и комфорте.</p>
+      </div>
+    </section>
+    <section class="parents wrap" id="parents">
+      <div>
+        <span class="kicker">Родителям</span>
+        <h2>Перед первым <em>визитом</em></h2>
+      </div>
+      <div class="folds">
+        <details name="parents">
+          <summary>Как проходит адаптация?</summary>
+          <p>Сначала даём ребёнку время осмотреться, познакомиться с педагогами и почувствовать себя в безопасности. Он может понаблюдать за другими детьми, а затем выбрать занятие и попробовать в своём темпе.</p>
+        </details>
+        <details name="parents">
+          <summary>Какую группу выбрать в три года?</summary>
+          <p>Три года — граница между группами. На экскурсии мы покажем обе группы и обсудим, что ребёнок любит делать сам, как общается и привыкает к новому. Можно записаться, не выбирая группу заранее.</p>
+        </details>
+        <details name="parents">
+          <summary>Что можно узнать на экскурсии?</summary>
+          <p>Приходите вместе с ребёнком. Мы покажем класс и двор, познакомим вас с педагогами. Расскажите, что любит ваш малыш. Обсудим, как помочь ему привыкнуть к саду и какие документы нужны для приёма.</p>
+        </details>
+        <details name="parents">
+          <summary>Сколько стоит посещение и есть ли места?</summary>
+          <p>Укажите возраст ребёнка и желаемый месяц начала. Администратор уточнит, есть ли место в группе, назовёт стоимость и расскажет, что входит в оплату.</p>
+          <a class="reviews" href="https://wa.me/77781622075?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%20%D1%81%D1%82%D0%BE%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D1%8C%20%D0%BF%D0%BE%D1%81%D0%B5%D1%89%D0%B5%D0%BD%D0%B8%D1%8F%20Monte%20Kids%20%D0%B8%20%D0%BD%D0%B0%D0%BB%D0%B8%D1%87%D0%B8%D0%B5%20%D0%BC%D0%B5%D1%81%D1%82%20%D0%B2%20%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B0%D1%85." data-kk-url="https://wa.me/77781622075?text=%D0%A1%D3%99%D0%BB%D0%B5%D0%BC%D0%B5%D1%82%D1%81%D1%96%D0%B7%20%D0%B1%D0%B5!%20Monte%20Kids%20%D0%B1%D0%B0%D0%BB%D0%B0%D0%B1%D0%B0%D2%9B%D1%88%D0%B0%D1%81%D1%8B%D0%BD%D1%8B%D2%A3%20%D1%82%D3%A9%D0%BB%D0%B5%D0%BC%D1%96%20%D0%BC%D0%B5%D0%BD%20%D0%B1%D0%BE%D1%81%20%D0%BE%D1%80%D1%8B%D0%BD%D0%B4%D0%B0%D1%80%D1%8B%20%D1%82%D1%83%D1%80%D0%B0%D0%BB%D1%8B%20%D0%B1%D1%96%D0%BB%D0%B3%D1%96%D0%BC%20%D0%BA%D0%B5%D0%BB%D0%B5%D0%B4%D1%96." target="_blank" rel="noopener noreferrer">Уточнить в WhatsApp</a>
+        </details>
+        <details name="parents">
+          <summary>Есть ли занятия по выходным?</summary>
+          <p>Основные группы работают с понедельника по пятницу. Ранее мы объявляли отдельный набор на выходные. Уточните у администратора, идёт ли запись сейчас.</p>
+          <a class="reviews" href="https://wa.me/77781622075?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9E%D1%82%D0%BA%D1%80%D1%8B%D1%82%D0%B0%20%D0%BB%D0%B8%20%D1%81%D0%B5%D0%B9%D1%87%D0%B0%D1%81%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C%20%D0%B2%20%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D1%83%20%D0%B2%D1%8B%D1%85%D0%BE%D0%B4%D0%BD%D0%BE%D0%B3%D0%BE%20%D0%B4%D0%BD%D1%8F%3F" data-kk-url="https://wa.me/77781622075?text=%D0%A1%D3%99%D0%BB%D0%B5%D0%BC%D0%B5%D1%82%D1%81%D1%96%D0%B7%20%D0%B1%D0%B5!%20%D0%94%D0%B5%D0%BC%D0%B0%D0%BB%D1%8B%D1%81%20%D0%BA%D2%AF%D0%BD%D0%B3%D1%96%20%D1%82%D0%BE%D0%BF%D2%9B%D0%B0%20%D2%9B%D0%B0%D0%B7%D1%96%D1%80%20%D0%B6%D0%B0%D0%B7%D1%8B%D0%BB%D1%83%D2%93%D0%B0%20%D0%B1%D0%BE%D0%BB%D0%B0%20%D0%BC%D0%B0%3F" target="_blank" rel="noopener noreferrer">Уточнить в WhatsApp</a>
+        </details>
+      </div>
+    </section>
+    <section class="contacts wrap" id="contacts">
+      <div class="invite">
+        <span class="kicker">Контакты</span>
+        <h2>Будем рады познакомиться!</h2>
+        <p>Напишите или позвоните нам, чтобы выбрать время экскурсии и узнать о свободных местах.</p>
+        <a class="call" href="tel:+77781622075">+7 778 162 20 75</a>
+        <div class="hours"><strong>Пн–Пт · 08:00–19:00</strong><span>Сб и Вс — выходные</span></div>
+        <div class="social">
+          <a class="btn" href="https://wa.me/77781622075" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 17a10 10 0 1 1 4 4l-6 1z"/><path d="M8 7q-2 3 2 7t7 2l-1-2-2 1-5-5 1-2z"/></svg>WhatsApp</a>
+          <a class="btn light" href="https://www.instagram.com/monte_kids_uralsk/" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".7"/></svg>Instagram</a>
+        </div>
+      </div>
+      <div class="address">
+        <img class="neighborhood" width="210" height="80" src="assets/neighborhood.svg" loading="lazy" alt="">
+        <h3>г. Уральск,<br>ул. Есенберлина, 10/1</h3>
+        <p>Микрорайон Старый аэропорт</p>
+        <button class="btn light" data-open="route">Найти на карте</button>
+        <a class="reviews" href="https://2gis.kz/uralsk/firm/70000001090340216/tab/reviews" target="_blank" rel="noopener noreferrer">Отзывы в 2ГИС</a>
+      </div>
+    </section>
+    <section class="closing" id="childhood">
+      <svg class="wave reverse" aria-hidden="true" preserveAspectRatio="none"><use href="#wave"/></svg>
+      <div class="wrap">
+        <img class="sun" loading="lazy" src="assets/sun.svg" alt="">
+        <div>
+          <h2>Детство, в котором можно <em>быть собой</em></h2>
+          <p>В Monte Kids у каждого ребёнка есть время быть любопытным, пробовать и открывать мир в своём темпе.</p>
+        </div>
+        <img class="plane" src="assets/plane.svg" alt="" loading="lazy">
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <a class="brand" href="#top" aria-label="Monte Kids, на главную"><img src="assets/monte-kids.jpg" alt="Monte Kids" width="150" height="150"></a>
+      <small>© Monte Kids, Уральск<br>Частный детский сад</small>
+      <button class="back" data-open="official">Сведения и документы</button>
+      <a class="back" href="#top">Наверх</a>
+    </div>
+  </footer>
+  <dialog id="viewer" aria-label="Фотогалерея">
+    <button class="dismiss" aria-label="Закрыть"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+    <div class="album-image"></div>
+    <div class="album-head"><p aria-live="polite"></p><div class="album-nav"><button type="button" aria-label="Предыдущее фото">←</button><button type="button" aria-label="Следующее фото">→</button></div></div>
+  </dialog>
+
+  <dialog id="official" aria-labelledby="official-title">
+    <button class="dismiss" aria-label="Закрыть"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+    <h2 id="official-title">Сведения и документы</h2>
+    <p>Monte Kids — частный детский сад в Уральске.</p>
+    <dl class="data">
+      <dt>Юридическое лицо</dt><dd>ТОО «BatysMonteKids»</dd>
+      <dt>БИН</dt><dd>240740006356</dd>
+      <dt>Адрес</dt><dd>Уральск, ул. Есенберлина, 10/1</dd>
+    </dl>
+    <h3>Официальные источники</h3>
+    <div class="sources">
+      <a href="https://balabaqsha.e-qazyna.kz/ru/registry/kindergarten/list/View/344504288898000000" data-kk-url="https://balabaqsha.e-qazyna.kz/kz/registry/kindergarten/list/View/344504288898000000" target="_blank" rel="noopener noreferrer"><b>Monte Kids в реестре детских садов</b><span>Balabaqsha · e-Qazyna</span></a>
+      <a href="https://adilet.zan.kz/rus/docs/V2200029031" data-kk-url="https://adilet.zan.kz/kaz/docs/V2200029031" target="_blank" rel="noopener noreferrer"><b>Государственный стандарт дошкольного воспитания и обучения</b><span>Әділет · Приказ № 348</span></a>
+      <a href="https://beta.egov.kz/situations/58/219?lang=ru" data-kk-url="https://beta.egov.kz/situations/58/219?lang=kk" target="_blank" rel="noopener noreferrer"><b>Как устроить ребёнка в детский сад</b><span>eGov.kz · Памятка для родителей</span></a>
+    </div>
+    <details>
+      <summary>Обработка данных</summary>
+      <p>Сайт запоминает только язык и режим чтения. Сообщение составляется в браузере. При открытии чата текст передаётся в WhatsApp через ссылку и может остаться в истории браузера. Отправку вы подтверждаете в чате.</p>
+    </details>
+  </dialog>
+  <dialog id="search" aria-labelledby="search-title">
+    <button class="dismiss" aria-label="Закрыть"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+    <h2 id="search-title">Поиск по сайту</h2>
+    <input id="query" type="search" placeholder="Поиск" aria-label="Поисковый запрос" autocomplete="off" autofocus>
+    <p id="search-status" role="status"></p>
+    <div id="matches"></div>
+  </dialog>
+  <dialog id="values" aria-labelledby="values-title">
+    <button class="dismiss" aria-label="Закрыть"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+    <h2 id="values-title"><span lang="ru">Ценности <em>Monte Kids</em></span><span lang="kk"><em>Monte Kids</em> құндылықтары</span></h2>
+    <p>Мы хотим, чтобы ребёнок рос уверенным в себе, учился думать, принимать решения, общаться и с интересом познавать мир.</p>
+    <dl>
+      <dt>Самостоятельность</dt>
+      <dd>Даём детям возможность выбирать, действовать и справляться с повседневными задачами.</dd>
+      <dt>Уважение к личности</dt>
+      <dd>Замечаем особенности каждого ребёнка, учитываем его интересы и темп развития.</dd>
+      <dt>Любознательность</dt>
+      <dd>Поддерживаем желание исследовать, задавать вопросы, экспериментировать и открывать новое.</dd>
+      <dt>Подготовленная среда</dt>
+      <dd>У каждого материала есть своё назначение и место. Дети могут пользоваться всем необходимым самостоятельно.</dd>
+      <dt>Забота и безопасность</dt>
+      <dd>Создаём атмосферу доверия, где ребёнку спокойно и комфортно быть собой.</dd>
+    </dl>
+  </dialog>
+  <dialog id="route" aria-labelledby="route-title">
+    <button class="dismiss" aria-label="Закрыть"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+    <h2 id="route-title">Как добраться</h2>
+    <p id="destination">Уральск, ул. Есенберлина, 10/1</p>
+    <p>От остановки «Больница» около 300 м пешком.</p>
+    <div class="map-links">
+      <a href="https://2gis.kz/uralsk/firm/70000001090340216" rel="noopener noreferrer" target="_blank">Найти в 2ГИС</a>
+      <a href="https://yandex.kz/maps/?text=%D0%A3%D1%80%D0%B0%D0%BB%D1%8C%D1%81%D0%BA%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%98%D0%BB%D1%8C%D1%8F%D1%81%D0%B0%20%D0%95%D1%81%D0%B5%D0%BD%D0%B1%D0%B5%D1%80%D0%BB%D0%B8%D0%BD%D0%B0%2C%2010%2F1" rel="noopener noreferrer" target="_blank">Найти в Яндекс Картах</a>
+      <button id="copy-address" type="button" aria-live="polite">Скопировать адрес</button>
+    </div>
+  </dialog>
+  <dialog id="booking" aria-labelledby="booking-title">
+    <button class="dismiss" aria-label="Закрыть"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+    <form id="tour-form" method="dialog" autocomplete="off" novalidate>
+      <span class="kicker">Monte Kids · Уральск</span>
+      <h2 id="booking-title">Запись на экскурсию</h2>
+      <p class="demo">Подготовьте сообщение для сада. Перед переходом в WhatsApp вы сможете проверить текст.</p>
+      <label for="guest">Ваше имя</label>
+      <input id="guest" name="guest" type="text" maxlength="64" placeholder="Алия" required aria-describedby="guest-error">
+      <span id="guest-error" class="error"></span>
+      <label for="phone">Номер телефона</label>
+      <input id="phone" name="phone" type="tel" maxlength="24" placeholder="+7" inputmode="tel" required aria-describedby="phone-error">
+      <span id="phone-error" class="error"></span>
+      <label for="group">Группа по возрасту</label>
+      <div class="select">
+        <select id="group" name="group" aria-describedby="group-help">
+          <option value="">Не выбрана</option>
+          <option value="junior">1,5–3 года</option>
+          <option value="senior">3–6 лет</option>
+        </select>
+      </div>
+      <p id="group-help">Группу можно выбрать на экскурсии. В три года подойдут обе.</p>
+      <button class="btn" type="submit">Подготовить сообщение</button>
+    </form>
+    <div id="complete" hidden>
+      <img width="104" src="assets/sun.svg" alt="">
+      <h2 id="complete-title" tabindex="-1">Проверьте сообщение</h2>
+      <blockquote id="draft"></blockquote>
+      <p>При открытии чата текст с именем и номером передаётся в WhatsApp. Нажмите «Отправить» в чате и дождитесь подтверждения времени от сада.</p>
+      <a id="send-tour" class="tour-chat" rel="noopener noreferrer" target="_blank">Открыть WhatsApp</a>
+      <button class="btn light edit-tour" type="button">Изменить данные</button>
+    </div>
+    <p class="tour-call"><span>Или позвоните</span> <a href="tel:+77781622075">+7 778 162 20 75</a></p>
+  </dialog>
+  <script id="kazakh" type="application/json">
+{
+  "Monte Kids — частный Монтессори-сад в Уральске": "Monte Kids — Оралдағы жекеменшік Монтессори балабақшасы",
+  "Пространство счастливого детства в Уральске. Знакомьтесь с педагогикой Монтессори, группами для детей от 1,5 до 6 лет и распорядком дня в Monte Kids.": "Оралдағы бақытты балалық шақ мекені. Монтессори әдісімен, 1,5 жастан 6 жасқа дейінгі балаларға арналған топтармен және Monte Kids күн тәртібімен танысыңыз.",
+  "К основному содержанию": "Негізгі мазмұнға өту",
+  "Сведения и документы": "Мәліметтер мен құжаттар",
+  "Документы": "Құжаттар",
+  "Поиск по сайту": "Сайттан іздеу",
+  "Версия для слабовидящих": "Нашар көретіндерге арналған нұсқа",
+  "Язык сайта": "Сайт тілі",
+  "Monte Kids, на главную": "Monte Kids, басты бетке",
+  "Главное меню": "Негізгі мәзір",
+  "О нас": "Біз туралы",
+  "Методика": "Әдістеме",
+  "Группы": "Топтар",
+  "Жизнь в саду": "Балабақша өмірі",
+  "Педагоги": "Педагогтер",
+  "Контакты": "Байланыс",
+  "На экскурсию": "Экскурсияға",
+  "Открыть меню": "Мәзірді ашу",
+  "Монтессори-сад в Уральске": "Оралдағы Монтессори балабақшасы",
+  "Пространство": "Бақытты",
+  "счастливого": "балалық шақ",
+  "детства": "мекені",
+  "Место, где ребёнок растёт самостоятельным, уверенным и открытым миру.": "Мұнда бала өз бетінше әрекет етуді үйреніп, өзіне сенімді, әлемге ашық болып өседі.",
+  "Записаться на экскурсию": "Экскурсияға жазылу",
+  "О нашем саде": "Бізбен танысу",
+  "Коротко о Monte Kids": "Monte Kids туралы қысқаша",
+  "От 1,5 до 6 лет": "1,5 жастан 6 жасқа дейін",
+  "Две возрастные группы": "Екі жас тобы",
+  "Метод Монтессори": "Монтессори әдісі",
+  "Развитие в своём темпе": "Әр бала өз қарқынымен дамиды",
+  "Занятия языками": "Тіл үйрену",
+  "Казахский и английский": "Қазақ және ағылшын тілдері",
+  "4-разовое питание": "Күніне 4 рет тамақтану",
+  "Меню для дошкольников": "Балаларға арналған мәзір",
+  "Monte Kids — частный детский сад в Уральске. Наша работа строится на принципах педагогики Марии Монтессори и уважении к каждому ребёнку.": "Monte Kids — Орал қаласындағы жекеменшік балабақша. Біз Мария Монтессоридің педагогикалық қағидаларын ұстанамыз және әр баланың жеке басын құрметтейміз.",
+  "Здесь дети сами выбирают занятия, пробуют новое и делают собственные открытия. Мы не торопим их и не сравниваем друг с другом. У каждого есть время освоить то, что ему интересно.": "Балалар немен айналысатынын өздері таңдайды, жаңа нәрселерді байқап көреді, өздері жаңалық ашады. Оларды асықтырмаймыз, бір-бірімен салыстырмаймыз. Әр балаға қызыққан ісін меңгеруге жеткілікті уақыт береміз.",
+  "Ценности Monte Kids": "Monte Kids құндылықтары",
+  "Методика Монтессори": "Монтессори әдістемесі",
+  "«Помоги мне сделать это": "«Мұны өзім істеуіме",
+  "самому»": "көмектес»",
+  "В этих словах — главный принцип педагогики Марии Монтессори. Дети учатся, когда наблюдают, пробуют и повторяют действия сами.": "Бұл сөздер Мария Монтессори педагогикасының негізгі қағидасын білдіреді. Бала бақылайды, өзі жасап көреді, қайталайды. Осылайша ол үйренеді.",
+  "Например, ребёнок может сам налить воду из небольшого кувшина. Если вода пролилась, рядом есть салфетка. Педагог покажет, как ею пользоваться, и даст ребёнку попробовать ещё раз.": "Мысалы, бала шағын құмырадан өзіне су құя алады. Су төгілсе, жанында сүртетін майлық бар. Педагог оны қалай пайдалану керегін көрсетіп, балаға тағы бір рет жасап көруге мүмкіндік береді.",
+  "Что посмотреть о методике": "Әдістеме туралы ақпарат",
+  "Принципы": "Қағидалар",
+  "Направления": "Бағыттар",
+  "Свобода выбора": "Таңдау еркіндігі",
+  "Ребёнок самостоятельно выбирает занятие из доступных ему материалов и учится распоряжаться своим временем.": "Бала қолжетімді материалдардың ішінен өзіне қызықтысын таңдап, уақытын жоспарлауды үйренеді.",
+  "Подготовленная среда": "Дайындалған орта",
+  "Полки, мебель и материалы доступны детям. Ребёнок может сам взять поднос с заданием, найти удобное место для работы и вернуть всё на полку.": "Сөрелер, жиһаз бен материалдар балаларға қолайлы. Бала тапсырмасы бар науаны өзі алып, жұмыс істеуге ыңғайлы орын табады да, соңында бәрін сөреге қайта қояды.",
+  "Обучение через опыт": "Тәжірибе арқылы үйрену",
+  "Новые понятия дети осваивают на практике. Например, собирая башню из кубиков разной величины, они учатся сравнивать размеры.": "Балалар жаңа ұғымдарды тәжірибе арқылы меңгереді. Мысалы, көлемі әртүрлі текшелерден мұнара құрастыра отырып, олардың өлшемін салыстыруды үйренеді.",
+  "Индивидуальный темп": "Жеке даму қарқыны",
+  "Каждый ребёнок развивается по-своему. Одно и то же упражнение можно повторять столько раз, сколько нужно, чтобы освоиться и почувствовать уверенность.": "Әр бала өз қарқынымен дамиды. Жаттығуды меңгеріп, өзіне сенімді болғанша қалағанынша қайталай алады.",
+  "Свобода и ответственность": "Еркіндік пен жауапкершілік",
+  "Дети учатся делать выбор, соблюдать общие правила, беречь материалы, убирать за собой и уважать работу других.": "Балалар таңдау жасауды, ортақ ережелерді сақтауды, материалдарды күтіп ұстауды, өз орнын жинауды және өзгенің еңбегін құрметтеуді үйренеді.",
+  "Практическая жизнь": "Күнделікті өмір дағдылары",
+  "Накрываем на стол, выжимаем апельсиновый сок и печём булочки. Так дети развивают координацию, внимание и самостоятельность.": "Дастарқан жаямыз, апельсиннің шырынын сығамыз, тоқаш пісіреміз. Бұл істер баланың қимыл үйлесімін, зейінін және дербестігін дамытады.",
+  "Сенсорное развитие": "Сенсорлық даму",
+  "Сравниваем предметы по форме, цвету, размеру, весу и текстуре. Через прикосновение и наблюдение учимся замечать различия.": "Заттардың пішінін, түсін, көлемін, салмағын, бетінің сипатын салыстырамыз. Бақылап, қолмен ұстап көру арқылы айырмашылықтарды байқауды үйренеміз.",
+  "Математика": "Математика",
+  "На доске Сегена составляем числа из десятков и единиц. Рядом выкладываем столько же бусин.": "Сеген тақтасында ондықтар мен бірліктерден сан құрастырамыз. Жанына сонша моншақ қоямыз.",
+  "Развитие речи и языка": "Тіл дамыту",
+  "Пополняем словарный запас, учимся рассказывать, знакомимся со звуками и буквами. К чтению и письму переходим, когда ребёнок готов.": "Сөздік қорымызды байытып, әңгімелеуді үйренеміз, дыбыстар мен әріптермен танысамыз. Бала дайын болғанда оқу мен жазуға көшеміз.",
+  "Культурное развитие": "Мәдени даму",
+  "Изучаем природу, географию и историю. Узнаём, как живут люди в разных странах и чем интересны их традиции.": "Табиғатты, географияны және тарихты зерттейміз. Әртүрлі елдегі адамдардың тұрмысымен, салт-дәстүрімен танысамыз.",
+  "Творчество и движение": "Шығармашылық пен қимыл",
+  "Рисуем, слушаем музыку, танцуем и играем. Дети осваивают новые движения, чувствуют ритм и находят способы выразить свои идеи.": "Сурет саламыз, музыка тыңдаймыз, би билейміз, ойнаймыз. Балалар жаңа қимылдарды меңгереді, ырғақты сезінеді, өз ойын жеткізудің жолдарын табады.",
+  "Наши группы": "Біздің топтар",
+  "Все группы": "Барлық топтар",
+  "Пространство для": "Әр жасқа сай",
+  "каждого возраста": "даму ортасы",
+  "Ребёнку три года?": "Балаңыз үш жаста ма?",
+  "На экскурсии покажем обе группы. Выбирать заранее не обязательно.": "Экскурсияда екі топты да көрсетеміз. Алдын ала таңдау міндетті емес.",
+  "Группу можно выбрать на экскурсии. В три года подойдут обе.": "Топты экскурсия кезінде таңдауға болады. Үш жаста екі топ та сай келеді.",
+  "Младшие учатся у старших, а старшие помогают малышам.": "Кішілер үлкендерден үйренеді, ал үлкендер кішілерге көмектеседі.",
+  "1,5–3 года": "1,5–3 жас",
+  "Младшая группа": "Кіші топ",
+  "Первые шаги к самостоятельности. Ребёнок постепенно привыкает к новой обстановке, знакомится со взрослыми и другими детьми.": "Дербестікке бастайтын алғашқы қадамдар. Бала жаңа ортаға біртіндеп бейімделіп, ересектермен және басқа балалармен танысады.",
+  "Чем занимаются дети": "Балалар немен айналысады?",
+  "Развивают речь и учатся общаться": "Сөйлеуді және қарым-қатынас жасауды үйренеді",
+  "Осваивают навыки повседневной жизни": "Күнделікті өмір дағдыларын меңгереді",
+  "Учатся координировать движения": "Қимылдарын үйлестіруді үйренеді",
+  "Различают формы, цвета, размеры и звуки": "Пішіндерді, түстерді, өлшемдер мен дыбыстарды ажыратады",
+  "Пробуют самостоятельно одеваться и убирать за собой": "Өздігінен киініп, орнын жинап көреді",
+  "Знакомятся с окружающим миром": "Қоршаған ортамен танысады",
+  "3–6 лет": "3–6 жас",
+  "Группа Montessori": "Montessori тобы",
+  "Дети выбирают Монтессори-материалы, учатся сосредотачиваться, планировать свою работу и доводить начатое до конца.": "Балалар Монтессори материалдарын таңдайды, зейін қоюды, жұмысын жоспарлауды және бастаған ісін аяқтауды үйренеді.",
+  "Развивают практические и сенсорные навыки": "Тұрмыстық және сенсорлық дағдыларын дамытады",
+  "Знакомятся с математикой": "Математикамен танысады",
+  "Развивают речь, осваивают чтение и письмо": "Тілдерін дамытып, оқу мен жазуды меңгереді",
+  "Изучают природу и культуру": "Табиғат пен мәдениетті зерттейді",
+  "Учатся договариваться и работать вместе": "Келісуді және бірге жұмыс істеуді үйренеді",
+  "Готовятся к школе в своём темпе": "Мектепке өз қарқынымен дайындалады",
+  "Жизнь в Monte Kids": "Monte Kids өмірі",
+  "Каждый день наполнен": "Әр күн",
+  "открытиями": "жаңалыққа толы",
+  "В распорядке дня есть время для самостоятельной работы, общения со сверстниками, движения и отдыха.": "Күн тәртібінде өздігінен жұмыс істеуге, құрдастарымен араласуға, қимыл-қозғалыс пен демалысқа уақыт бар.",
+  "Утро в саду": "Балабақшадағы таң",
+  "Языки и творчество": "Тілдер мен шығармашылық",
+  "В программе есть занятия казахским и английским языками, музыка и творчество. Старшие воспитанники также готовятся к школе.": "Бағдарламада қазақ және ағылшын тілдері, музыка мен шығармашылық сабақтары бар. Ересек балалар мектепке де дайындалады.",
+  "Прогулки и движение": "Серуен мен қозғалыс",
+  "Каждый день выделяем время для прогулок и активных игр. На занятиях хореографией развиваем чувство ритма и координацию.": "Күн сайын серуен мен қимылды ойындарға уақыт бөлеміз. Хореография сабақтарында ырғақты сезіну мен қимыл үйлесімін дамытамыз.",
+  "Питание и дневной отдых": "Тамақтану және күндізгі демалыс",
+  "В саду четырёхразовое питание. Меню составляем с учётом потребностей дошкольников. Днём дети отдыхают и восстанавливают силы.": "Балалар күніне төрт рет тамақтанады. Ас мәзірін мектеп жасына дейінгі балалардың қажеттіліктеріне сай жасаймыз. Күндіз балалар демалып, күш жинайды.",
+  "Наши педагоги": "Біздің педагогтер",
+  "Педагог в Монтессори-классе внимательно наблюдает за ребёнком. Он замечает, когда нужна помощь, а когда стоит дать время найти собственное решение.": "Монтессори сыныбында педагог баланы мұқият бақылайды. Қай кезде көмек қажет екенін, қай кезде балаға өз шешімін табуға уақыт берген жөн екенін байқайды.",
+  "В течение дня вся команда сада заботится о здоровье детей, их питании, творческом развитии и комфорте.": "Балабақша ұжымы күні бойы балалардың денсаулығына, тамақтануына, шығармашылық дамуына және жайлылығына қамқорлық жасайды.",
+  "Будем рады познакомиться!": "Келіңіз, танысайық!",
+  "г. Уральск,": "Орал қаласы,",
+  "ул. Есенберлина, 10/1": "Есенберлин көшесі, 10/1",
+  "Детство, в котором можно": "Бала өз болмысын сақтайтын",
+  "быть собой": "балалық шақ",
+  "В Monte Kids у каждого ребёнка есть время быть любопытным, пробовать и открывать мир в своём темпе.": "Monte Kids балабақшасында әр бала қызыққан ісін байқап көріп, әлемді өз қарқынымен тани алады.",
+  "© Monte Kids, Уральск": "© Monte Kids, Орал",
+  "Наверх": "Жоғарыға",
+  "Закрыть": "Жабу",
+  "Monte Kids — частный детский сад в Уральске.": "Monte Kids — Орал қаласындағы жекеменшік балабақша.",
+  "Юридическое лицо": "Заңды тұлға",
+  "ТОО «BatysMonteKids»": "«BatysMonteKids» ЖШС",
+  "БИН": "БСН",
+  "Адрес": "Мекенжай",
+  "Уральск, ул. Есенберлина, 10/1": "Орал қаласы, Есенберлин көшесі, 10/1",
+  "Официальные источники": "Ресми дереккөздер",
+  "Monte Kids в реестре детских садов": "Балабақшалар тізіліміндегі Monte Kids",
+  "Государственный стандарт дошкольного воспитания и обучения": "Мектепке дейінгі тәрбие мен оқытудың мемлекеттік стандарты",
+  "Әділет · Приказ № 348": "Әділет · № 348 бұйрық",
+  "Как устроить ребёнка в детский сад": "Баланы балабақшаға қалай орналастыруға болады?",
+  "eGov.kz · Памятка для родителей": "eGov.kz · Ата-аналарға арналған жадынама",
+  "Обработка данных": "Деректерді өңдеу",
+  "Поиск": "Іздеу",
+  "Напишите или позвоните нам, чтобы выбрать время экскурсии и узнать о свободных местах.": "Экскурсия уақытын келісу және бос орындар туралы білу үшін бізге жазыңыз немесе қоңырау шалыңыз.",
+  "Пн–Пт · 08:00–19:00": "Дс–Жм · 08:00–19:00",
+  "Сб и Вс — выходные": "Сенбі, жексенбі — демалыс",
+  "Микрорайон Старый аэропорт": "Ескі әуежай шағын ауданы",
+  "Отзывы в 2ГИС": "2GIS-тегі пікірлер",
+  "Договориться в WhatsApp": "WhatsApp арқылы келісу",
+  "От остановки «Больница» около 300 м пешком.": "«Больница» аялдамасынан жаяу шамамен 300 м.",
+  "Поисковый запрос": "Іздеу сұрауы",
+  "Мы хотим, чтобы ребёнок рос уверенным в себе, учился думать, принимать решения, общаться и с интересом познавать мир.": "Біз баланың өзіне сенімді болып өскенін, ойлануды, шешім қабылдауды, қарым-қатынас жасауды үйреніп, әлемді қызығушылықпен танығанын қалаймыз.",
+  "Самостоятельность": "Дербестік",
+  "Даём детям возможность выбирать, действовать и справляться с повседневными задачами.": "Балаларға таңдау жасауға, әрекет етуге және күнделікті міндеттерін өздері орындауға мүмкіндік береміз.",
+  "Уважение к личности": "Тұлғаны құрметтеу",
+  "Замечаем особенности каждого ребёнка, учитываем его интересы и темп развития.": "Әр баланың ерекшелігін байқаймыз, қызығушылығы мен даму қарқынын ескереміз.",
+  "Любознательность": "Білімге құштарлық",
+  "Поддерживаем желание исследовать, задавать вопросы, экспериментировать и открывать новое.": "Зерттеуге, сұрақ қоюға, тәжірибе жасауға және жаңалық ашуға деген ұмтылысын қолдаймыз.",
+  "У каждого материала есть своё назначение и место. Дети могут пользоваться всем необходимым самостоятельно.": "Әр материалдың өз мақсаты мен орны бар. Балалар өздеріне қажет заттарды өз бетінше пайдалана алады.",
+  "Забота и безопасность": "Қамқорлық пен қауіпсіздік",
+  "Создаём атмосферу доверия, где ребёнку спокойно и комфортно быть собой.": "Бала өзін еркін әрі жайлы сезінетін сенімді орта қалыптастырамыз.",
+  "Как добраться": "Қалай жетуге болады?",
+  "Найти в 2ГИС": "2GIS арқылы табу",
+  "Найти в Яндекс Картах": "Яндекс Карталардан табу",
+  "Скопировать адрес": "Мекенжайды көшіру",
+  "Monte Kids · Уральск": "Monte Kids · Орал",
+  "Запись на экскурсию": "Экскурсияға жазылу",
+  "Ваше имя": "Атыңыз",
+  "Алия": "Әлия",
+  "Номер телефона": "Телефон нөмірі",
+  "Закрыть меню": "Мәзірді жабу",
+  "Укажите ваше имя.": "Атыңызды енгізіңіз.",
+  "В имени используйте буквы, пробелы, дефис или апостроф.": "Атыңызды жазғанда әріптерді, бос орынды, дефис не апострофты қолданыңыз.",
+  "Введите номер из 10 цифр после +7.": "+7 кодынан кейін 10 цифр енгізіңіз.",
+  "Адрес скопирован": "Мекенжай көшірілді",
+  "Адрес выделен для копирования": "Көшіру үшін мекенжай белгіленді",
+  "Обычная версия": "Қалыпты нұсқа",
+  "Ничего не найдено. Попробуйте другое слово.": "Ештеңе табылмады. Басқа сөзді қолданып көріңіз.",
+  "Разделы сайта": "Сайт бөлімдері",
+  "Результаты поиска": "Іздеу нәтижелері",
+  "Уральск": "Орал",
+  "1,5–6 лет": "1,5–6 жас",
+  "Родителям": "Ата-аналарға",
+  "Перед первым": "Алғашқы",
+  "визитом": "кездесу алдында",
+  "Как проходит адаптация?": "Бала балабақшаға қалай бейімделеді?",
+  "Сначала даём ребёнку время осмотреться, познакомиться с педагогами и почувствовать себя в безопасности. Он может понаблюдать за другими детьми, а затем выбрать занятие и попробовать в своём темпе.": "Алдымен балаға айналасына көз жүгіртіп, педагогтермен танысуға және өзін қауіпсіз сезінуге уақыт береміз. Ол өзге балаларды бақылап, кейін өзіне ұнаған істі таңдап, асықпай байқап көре алады.",
+  "Какую группу выбрать в три года?": "Үш жасар балаға қай топты таңдаған жөн?",
+  "Три года — граница между группами. На экскурсии мы покажем обе группы и обсудим, что ребёнок любит делать сам, как общается и привыкает к новому. Можно записаться, не выбирая группу заранее.": "Үш жастағы балаға екі топ та сай келеді. Экскурсияда екі топты да көрсетеміз. Балаңыз нені өз бетінше жасағанды ұнататынын, қалай тіл табысатынын және жаңа ортаға қалай үйренетінін бірге талқылаймыз. Экскурсияға топты алдын ала таңдамай-ақ жазылуға болады.",
+  "Что можно узнать на экскурсии?": "Экскурсияда не білуге болады?",
+  "Найти на карте": "Картадан табу",
+  "Группа по возрасту": "Жас тобы",
+  "Не выбрана": "Таңдалмады",
+  "Наши педагоги прошли подготовку по методу Монтессори и продолжают учиться вместе с детьми.": "Педагогтеріміз Монтессори әдісі бойынша даярлықтан өткен және балалармен бірге білімін жетілдіріп келеді.",
+  "Мальчик строит башню из жёлтых цилиндров": "Бала сары цилиндрлерден мұнара құрастырып отыр",
+  "Педагог и ребёнок составляют слова из букв на коврике": "Педагог пен бала кілемшеде әріптерден сөз құрастырып отыр",
+  "Малыш выжимает апельсиновый сок": "Бүлдіршін апельсиннің шырынын сығып отыр",
+  "Ребёнок считает с помощью золотых бусин": "Бала алтын түсті моншақтармен санап отыр",
+  "Девочка делает аппликацию": "Қыз бала жапсырма жасап отыр",
+  "Дети в поварских колпаках наполняют формочки": "Аспаз қалпағын киген балалар қалыптарды толтырып жатыр",
+  "Педагог и девочка работают с деревянными цилиндрами": "Педагог пен қыз бала ағаш цилиндрлермен жұмыс істеп отыр",
+  "Строим розовую башню": "Қызғылт мұнара құрастырамыз",
+  "Знакомимся с буквами": "Әріптермен танысамыз",
+  "Замешиваем тесто": "Қамыр илейміз",
+  "Собираем фигуры": "Пішіндер құрастырамыз",
+  "Учимся держать равновесие": "Тепе-теңдікті сақтауды үйренеміз",
+  "Складываем треугольники": "Үшбұрыштарды құрастырамыз",
+  "Считаем на счётах": "Есепшотпен санаймыз",
+  "Всё для ухода за собой": "Өзімізге күтім жасауға қажет заттар",
+  "Сравниваем круги": "Дөңгелектерді салыстырамыз",
+  "Чистим обувь щёткой": "Аяқкиімді щеткамен тазалаймыз",
+  "Посуда для чаепития": "Шайға арналған ыдыстар",
+  "Листаем книгу": "Кітап парақтаймыз",
+  "Наши будни в кадре": "Балабақша өмірінен көріністер",
+  "Фотогалерея": "Фотогалерея",
+  "Предыдущее фото": "Алдыңғы фото",
+  "Следующее фото": "Келесі фото",
+  "Частный детский сад": "Жекеменшік балабақша",
+  "Подготовьте сообщение для сада. Перед переходом в WhatsApp вы сможете проверить текст.": "Балабақшаға хабарлама дайындаңыз. WhatsApp-қа өтпес бұрын мәтінді тексере аласыз.",
+  "Подготовить сообщение": "Хабарлама дайындау",
+  "Проверьте сообщение": "Хабарламаны тексеріңіз",
+  "При открытии чата текст с именем и номером передаётся в WhatsApp. Нажмите «Отправить» в чате и дождитесь подтверждения времени от сада.": "Чатты ашқанда атыңыз бен нөміріңіз бар мәтін WhatsApp-қа беріледі. Чатта «Жіберу» түймесін басып, балабақшаның уақытты растауын күтіңіз.",
+  "Сайт запоминает только язык и режим чтения. Сообщение составляется в браузере. При открытии чата текст передаётся в WhatsApp через ссылку и может остаться в истории браузера. Отправку вы подтверждаете в чате.": "Сайт тек тілді және оқу режимін сақтайды. Хабарлама браузерде дайындалады. Чатты ашқанда мәтін сілтеме арқылы WhatsApp-қа беріліп, браузер тарихында қалуы мүмкін. Хабарламаны чатта өзіңіз жібересіз.",
+  "Изменить данные": "Деректерді өзгерту",
+  "Открыть WhatsApp": "WhatsApp-ты ашу",
+  "Или позвоните": "Немесе қоңырау шалыңыз",
+  "На утреннем круге здороваемся и обсуждаем планы. После завтрака каждый выбирает материал для работы.": "Таңғы шеңберде амандасып, күннің жоспарын талқылаймыз. Таңғы астан кейін әр бала жұмысқа қажетті материалды өзі таңдайды.",
+  "Приходите вместе с ребёнком. Мы покажем класс и двор, познакомим вас с педагогами. Расскажите, что любит ваш малыш. Обсудим, как помочь ему привыкнуть к саду и какие документы нужны для приёма.": "Балаңызбен бірге келіңіз. Сынып пен ауланы көрсетіп, педагогтермен таныстырамыз. Балаңыздың нені жақсы көретінін айтыңыз. Балабақшаға бейімделу жолдарын және қабылдауға қажетті құжаттарды талқылаймыз.",
+  "Видео из Instagram": "Instagram бейнелері",
+  "Видеоэкскурсия": "Бейнеэкскурсия",
+  "Знакомство с числами": "Сандармен танысу",
+  "Поход в библиотеку": "Кітапханаға саяхат",
+  "Готовим пиццу": "Пицца дайындаймыз",
+  "Уточнить в WhatsApp": "WhatsApp арқылы сұрау",
+  "Сколько стоит посещение и есть ли места?": "Төлем қанша және бос орын бар ма?",
+  "Укажите возраст ребёнка и желаемый месяц начала. Администратор уточнит, есть ли место в группе, назовёт стоимость и расскажет, что входит в оплату.": "Балаңыздың жасын және қай айда келгіңіз келетінін жазыңыз. Әкімші топта бос орын бар-жоғын, төлем мөлшерін және оған не кіретінін айтады.",
+  "Есть ли занятия по выходным?": "Демалыс күндері сабақ бар ма?",
+  "Основные группы работают с понедельника по пятницу. Ранее мы объявляли отдельный набор на выходные. Уточните у администратора, идёт ли запись сейчас.": "Негізгі топтар дүйсенбіден жұмаға дейін жұмыс істейді. Бұрын демалыс күндеріне бөлек топ жинағанбыз. Қазір қабылдау бар-жоғын әкімшіден сұраңыз."
+}
+  </script>
+</body>
+</html>
