@@ -193,7 +193,18 @@ function dismissWindow(dialog) {
 }
 
 document.querySelectorAll('[data-open]').forEach(button => {
-  button.addEventListener('click', () => openWindow(document.getElementById(button.dataset.open)));
+  const dialog = document.getElementById(button.dataset.open);
+  button.addEventListener('click', () => {
+    openWindow(dialog);
+    const video = dialog.querySelector('video');
+    if (video) {
+      for (const track of video.textTracks) {
+        track.mode = pageRoot.lang === 'kk' && track.language === 'kk' ? 'showing' : 'disabled';
+      }
+      // Native controls remain available if playback requires another tap.
+      video.play().catch(() => {});
+    }
+  });
 });
 
 document.querySelectorAll('[data-book]').forEach(button => {
@@ -201,6 +212,8 @@ document.querySelectorAll('[data-book]').forEach(button => {
 });
 
 document.querySelectorAll('dialog').forEach(dialog => {
+  const video = dialog.querySelector('video');
+  if (video) dialog.addEventListener('close', () => video.pause());
   dialog.addEventListener('cancel', event => {
     event.preventDefault();
     dismissWindow(dialog);
@@ -374,7 +387,7 @@ const sectionTerms = {
   about: 'о нас детский сад біз туралы балабақша',
   groups: 'адаптация привыкание привыкнуть бейімделу беймделу возраст группа группы с какого возраста со скольки лет берут принимают детей топтар жас неше жастан қабылдайсыздар',
   life: 'режим дня распорядок расписание күн тәртібі кесте',
-  gallery: 'галерея фото фотографии фотогалерея видео видеоэкскурсия бейне кітапхана библиотека пицца суреттер фотосуреттер',
+  gallery: 'галерея фото фотографии фотогалерея видео видеоэкскурсия бейне кітапхана библиотека пицца суреттер фотосуреттер переливаем воду цилиндры огурец қияр цилиндрлерді',
   contacts: 'цена стоимость оплата сколько стоит места поступление прием зачисление бағасы ақы бос орын выходной суббота воскресенье сенбі жексенбі телефон номер телефона позвонить контакты адрес Уральск где вы находитесь находится часы график работы связь байланыс телефон нөмірі Орал мекенжай мекенжайы мекен жай қайда орналасқан жұмыс уақыты whatsapp ватсап вацап instagram инстаграм отзывы пікірлер',
   route: 'как вас найти добраться доехать маршрут карта 2гис 2gis яндекс карталар қалай жетуге болады бағыт жол',
   official: 'документы сведения реквизиты бин реестр құжаттар мәліметтер бсн тізілім',
@@ -543,6 +556,19 @@ photos.forEach((card, index) => card.addEventListener('click', () => {
 viewer.addEventListener('keydown', event => {
   if (event.key === 'ArrowLeft') showPhoto(photoIndex - 1);
   if (event.key === 'ArrowRight') showPhoto(photoIndex + 1);
+});
+const photoSurface = viewer.querySelector('.album-image');
+let swipeStart;
+photoSurface.addEventListener('pointerdown', event => {
+  swipeStart = event.pointerType === 'touch' && event.isPrimary ? event : null;
+});
+photoSurface.addEventListener('pointercancel', () => { swipeStart = null; });
+photoSurface.addEventListener('pointerup', event => {
+  if (swipeStart?.pointerId !== event.pointerId) return;
+  const dx = event.clientX - swipeStart.clientX;
+  const dy = event.clientY - swipeStart.clientY;
+  swipeStart = null;
+  if (Math.abs(dx) > Math.max(42, Math.abs(dy) * 1.5)) showPhoto(photoIndex - Math.sign(dx));
 });
 document.querySelectorAll('.album-nav').forEach(nav => {
   Array.from(nav.children).forEach((button, index) => button.addEventListener('click', () => {
