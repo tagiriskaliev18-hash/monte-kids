@@ -133,6 +133,7 @@ function syncDialog() {
   const dialog = linkedDialog();
   const currentDialog = document.querySelector('dialog[open]');
   if (dialog && currentDialog === dialog) return;
+  if (currentDialog === tour) clearTour();
   if (!dialog) {
     // A normal dismissal returns to the trigger. A multi-step Back should
     // instead focus the destination section, even if the dialog was still open.
@@ -265,11 +266,11 @@ done.querySelector('.edit-tour').addEventListener('click', () => {
   resetPreview();
   guest.focus();
 });
-tour.addEventListener('close', () => {
+function clearTour() {
   form.reset();
   [guest, phone].forEach(clearError);
   resetPreview();
-});
+}
 
 const copyButton = document.querySelector('#copy-address');
 const destination = document.querySelector('#destination');
@@ -371,11 +372,10 @@ let searchIndex = [];
 const sectionTerms = {
   booking: 'как записаться попасть на экскурсию просмотр визит экскурсия запись заявка оставить заявку экскурсияға жазылу өтінім',
   about: 'о нас детский сад біз туралы балабақша',
-  parents: 'вопросы родителям faq ата аналар сұрақтар',
-  groups: 'возраст группа группы с какого возраста со скольки лет берут принимают детей топтар жас неше жастан қабылдайсыздар',
+  groups: 'адаптация привыкание привыкнуть бейімделу беймделу возраст группа группы с какого возраста со скольки лет берут принимают детей топтар жас неше жастан қабылдайсыздар',
   life: 'режим дня распорядок расписание күн тәртібі кесте',
   gallery: 'галерея фото фотографии фотогалерея видео видеоэкскурсия бейне кітапхана библиотека пицца суреттер фотосуреттер',
-  contacts: 'телефон номер телефона позвонить контакты адрес Уральск где вы находитесь находится часы график работы связь байланыс телефон нөмірі Орал мекенжай мекенжайы мекен жай қайда орналасқан жұмыс уақыты whatsapp ватсап вацап instagram инстаграм отзывы пікірлер',
+  contacts: 'цена стоимость оплата сколько стоит места поступление прием зачисление бағасы ақы бос орын выходной суббота воскресенье сенбі жексенбі телефон номер телефона позвонить контакты адрес Уральск где вы находитесь находится часы график работы связь байланыс телефон нөмірі Орал мекенжай мекенжайы мекен жай қайда орналасқан жұмыс уақыты whatsapp ватсап вацап instagram инстаграм отзывы пікірлер',
   route: 'как вас найти добраться доехать маршрут карта 2гис 2gis яндекс карталар қалай жетуге болады бағыт жол',
   official: 'документы сведения реквизиты бин реестр құжаттар мәліметтер бсн тізілім',
   teachers: 'педагоги воспитатели команда педагогтер тәрбиешілер ұжым',
@@ -386,13 +386,11 @@ const sectionTerms = {
 // Terms for the individual answers in page order.
 const answerTerms = {
   life: [
-    'завтрак утро таңғы ас',
-    'занятия языками изучение английский английского казахский казахского язык языки музыка қазақ ағылшын тілі тіл тілдер үйрету үйрену',
-    'прогулка улица спорт танцы хореография серуен би',
+    'завтрак утро таңғы ас', '', '', 'прогулка улица спорт танцы хореография серуен би',
+    'занятия языками изучение английский английского казахский казахского язык языки музыка қазақ ағылшын тілі тіл тілдер үйрету үйрену', '', '', '', '',
     'еда обед ужин питание детей меню сколько раз в день кормят чем 4 разовое четырехразовое сон спят тихий час дневной отдых тамақ тамақтану түскі ас мәзірі күніне неше 4 рет береді күндізгі ұйқы ұйықтай демалыс'
   ],
-  activities: ['', 'сенсорика', 'математика счет сандар', 'речь чтение письмо сөйлеу оқу жазу'],
-  parents: ['адаптация привыкание привыкнуть бейімделу беймделу', '3 года 3 жас', 'поступление прием зачисление қабылдау документ құжат', 'цена стоимость оплата сколько стоит места бағасы ақы бос орын', 'выходной суббота воскресенье демалыс сенбі жексенбі']
+  activities: ['', 'сенсорика текстуре бетінің', 'математика счет сандар', 'речь чтение письмо сөйлеу оқу жазу'],
 };
 
 // Accept searches from a Russian keyboard, while displaying the original spelling.
@@ -414,10 +412,10 @@ function groupsForAge(words) {
   const first = Number(numbers[0].replace(',','.'));
   const age = numbers.length === 2 ? first + Number(numbers[1])/12 : months ? first / 12 : first;
   if (age < 1.5 || age > 6) return null;
+  if (age === 3) return searchIndex.filter(item => item.node.id === 'groups');
   return searchIndex.filter(({node}) =>
-    (age === 3 && node.matches('#parents details:nth-child(2)')) ||
-    (age <= 3 && node.matches('.young details')) ||
-    (age >= 3 && node.matches('.older details')));
+    (age < 3 && node.matches('.young details')) ||
+    (age > 3 && node.matches('.older details')));
 }
 
 function indexSections() {
@@ -442,7 +440,7 @@ function indexSections() {
     if (id === 'method') {
       for (const tab of tabs) add(tab, normalize(tab.textContent), '', tab.getAttribute('aria-controls'));
     }
-    target.querySelectorAll('details, .day li').forEach((detail, index) => {
+    target.querySelectorAll('details, .day li, #meals').forEach((detail, index) => {
       const card = detail.closest('.group');
       if (card) {
         const age = card.querySelector('.group-pic span').textContent;
@@ -455,7 +453,8 @@ function indexSections() {
       const panel = detail.closest('.explore .folds');
       const position = panel ? Array.from(panel.querySelectorAll('details')).indexOf(detail) : index;
       const aliases = answerTerms[panel?.id || id]?.[position] || '';
-      add(detail, detail.querySelector('summary,h3').textContent, aliases, panel?.id, label + ' · ');
+      if (detail.matches('.day li') && !aliases) return;
+      add(detail, (detail.querySelector('summary,h3') || detail).textContent, aliases, panel?.id, label + ' · ');
     });
   }
   return entries;
@@ -474,7 +473,7 @@ function visitResult({target, node, panel}) {
     history.replaceState(null, '', '#' + target.id);
   }
   const focus = detail ? node.querySelector('summary') : node;
-  if (focus === target || focus.matches('.day li')) focus.tabIndex = -1;
+  if (focus === target || focus.matches('.day li, #meals')) focus.tabIndex = -1;
   focus.focus({preventScroll:true});
   focus.scrollIntoView({block:focus === target ? 'start' : 'center'});
 }

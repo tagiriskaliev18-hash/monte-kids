@@ -104,8 +104,6 @@ h1>span:first-of-type { color:var(--blue) }
 .facts li { position:relative; display:flex; align-items:center; gap:clamp(10px,1vw,18px) }
 .facts a::after { content:""; position:absolute; inset:0; border-radius:18px }
 .facts a:hover,.facts a:focus-visible { color:var(--deep); text-decoration:underline; text-underline-offset:4px }
-.day h3[id] { scroll-margin-top:30px }
-.day li:has(:target) h3 { color:var(--deep) }
 .facts svg { width:clamp(58px,5.15vw,84px) }
 .facts strong { display:block; font-size:clamp(1.0625rem,1.39vw,1.34rem); letter-spacing:-.025em; line-height:1.3 }
 .facts span { display:block; color:#335b4c; margin-top:4px; font-size:clamp(.87rem,1vw,1.025rem); line-height:1.45 }
@@ -258,22 +256,11 @@ details:last-child:not([open]) summary { padding-bottom:7px }
 
 .life { background:#f7f4eb; padding-block:clamp(68px,6vw,105px) }
 .life h2 em,.teachers h2 em,.groups h2 em { color:inherit }
-.day { margin:30px 0 0; padding:0; list-style:none }
-.day li { position:relative; padding-left:62px }
-.day li:not(:last-child) { padding-bottom:24px }
-.day li:not(:last-child)::before { content:""; position:absolute; top:46px; bottom:0; left:22px; border-left:2px dashed #e2c8a6 }
-.day svg { position:absolute; left:0; top:0; width:46px; padding:10px; background:white; border-radius:50%; fill:none; stroke-width:2.8; stroke-linecap:round; stroke-linejoin:round }
-.day h3 { font-size:1.32rem; margin-bottom:6px }
-.day p { font-size:1rem; line-height:1.55 }
-.reading .day svg,.reading .day li::before { display:none }
-.reading .day li { padding-left:0 }
 .age-picker:not([hidden]) { display:inline-flex; flex-wrap:wrap; justify-content:center; gap:5px; margin-top:24px; padding:6px; border-radius:32px; max-width:100%; background:#f2f7f3; box-shadow:inset 0 0 0 1px #4e74641c }
 .age-picker button { flex:auto; min-height:46px; border-radius:26px; padding:10px 22px; font-weight:600; color:var(--navy) }
 .age-picker button:hover { background:white }
 .age-picker button[aria-pressed=true] { background:var(--deep); color:white; box-shadow:0 3px 9px #3b635325 }
 .reading .age-picker button { border:2px solid var(--navy) }
-.age-note { margin-top:16px; font-size:1rem }
-.age-note strong { color:var(--deep) }
 @container content (min-width:56rem) {
   .group-grid:has(.group[hidden]) { grid-template-columns:1fr }
   .group-grid:has(.group[hidden]) .group:not([hidden]) { display:grid; grid-template-columns:45% minmax(0,1fr) }
@@ -288,7 +275,6 @@ details:last-child:not([open]) summary { padding-bottom:7px }
 @container content (max-width:19rem) {
   .age-picker:not([hidden]) { grid-template-columns:1fr }
 }
-#group-help { margin-top:8px; font-size:.9rem }
 .collage { position:relative; aspect-ratio:1/1.12 }
 .collage img { position:absolute }
 .collage .art,.collage .garden { width:56%; height:69%; object-position:center 26%; border-radius:32px; object-fit:cover; border:9px solid white; box-shadow:0 5px 24px #79523b19 }
@@ -650,10 +636,6 @@ footer { container:footer / inline-size }
 footer .wrap { flex-wrap:wrap }
 .group-info>.btn { margin-top:22px }
 .group-info details { border-bottom:1px solid #1e3b3225 }
-.parents { padding-bottom:clamp(56px,6.6vw,100px);display:grid;grid-template-columns:38% 1fr;gap:6%;align-items:start;scroll-margin-top:36px }
-.parents .folds { background:#f4f8f4; border-radius:28px; padding:10px 30px 20px }
-.parents .folds details + details { border-color:#ccdbd3 }
-.parents h2 { max-width:12em }
 #booking .demo { color:#27493d;background:#eff4f0;border-radius:14px;text-align:left;font-weight:500;padding:12px 14px;font-size:.95rem }
 input, select { border-color:#5b8070; min-width:0 }
 input:focus, select:focus { outline-color:#466d5d }
@@ -676,8 +658,7 @@ dialog .data { grid-template-columns:minmax(0,auto) minmax(0,1fr) }
   dialog .btn { padding-inline:12px }
   #query,#guest,#phone { padding-inline:.55em }
 }
-.reading .parents { display:block }
-.reading .parents .folds, .reading #booking .demo { background:white; color:var(--navy); border:2px solid currentColor }
+.reading #booking .demo { background:white; color:var(--navy); border:2px solid currentColor }
 .reading .facts strong { font-size:1.125rem }
 .reading .location { background:white; color:var(--navy) }
 @media (min-width:761px) and (max-width:1020px) {
@@ -686,8 +667,6 @@ dialog .data { grid-template-columns:minmax(0,auto) minmax(0,1fr) }
 @media (max-width:760px) {
   .hero-inner h1 { font-size:min(10.7vw,4.1rem) }
   .hero-inner .intro h1 { font-size:min(11.2vw,4.1rem,77px) }
-  .parents { display:block }
-  .parents .folds { padding:6px 18px 15px; border-radius:22px }
   .group-info .btn { width:100% }
   .location { font-size:.86rem; text-align:center }
   .facts li { align-items:center }
@@ -773,7 +752,7 @@ dialog .data { grid-template-columns:minmax(0,auto) minmax(0,1fr) }
 }
 @container content (max-width:47.5rem) {
   .wrap:not(.facts) { max-width:38rem }
-  .split,.method .split,.group-grid,.parents,.contacts,.hero-inner { display:grid; grid-template-columns:minmax(0,1fr); gap:30px }
+  .split,.method .split,.group-grid,.contacts,.hero-inner { display:grid; grid-template-columns:minmax(0,1fr); gap:30px }
   .intro { width:100%; text-align:center; display:flex; flex-direction:column; align-items:center }
   .hero-art { width:94%; max-width:530px; margin-inline:auto; aspect-ratio:1.18 }
   .hero-inner h1 { font-size:min(11.2vw,3.9rem); max-width:100%; margin-block:19px 24px }
@@ -801,9 +780,6 @@ dialog .data { grid-template-columns:minmax(0,auto) minmax(0,1fr) }
   .copy>.btn { white-space:normal }
 }
 @container content (max-width:23.7rem) {
-  .day li { padding-left:0 }
-  .day svg { position:static; margin-bottom:10px }
-  .day li::before { display:none }
   .intro .location,html[lang=kk] .intro .location { font-size:min(4.45vw,.85rem); border-radius:22px }
   .switch { grid-template-columns:1fr }
   .facts { grid-template-columns:1fr }
@@ -816,7 +792,6 @@ dialog .data { grid-template-columns:minmax(0,auto) minmax(0,1fr) }
   .intro .location,html[lang=kk] .intro .location { font-size:min(5.35vw,1rem) }
   .wrap h2 { font-size:min(10.7vw,1.55rem) }
   .contacts h2,.wrap h3 { font-size:min(9.7vw,1.4rem) }
-  .wrap .day h3 { font-size:1.1rem }
 }
 @media (max-width:375px) and (max-height:660px) {
   .hero-inner { padding-top:4px; gap:10px }
@@ -922,7 +897,7 @@ html:not(.reading) .address { background:linear-gradient(135deg,#ffffffde,#fffff
       27%,73% { translate:0 0; scale:1; opacity:1 }
       100% { translate:0 -42px; scale:.92; opacity:.3 }
     }
-    :is(.facts li,.section h2,.day li,.parents h2,.closing h2) {
+    :is(.facts li,.section h2,.day li,.closing h2) {
       animation:rise linear both;
       animation-timeline:view(block);
     }
@@ -994,3 +969,22 @@ html:not(.reading) .contacts { row-gap:24px }
 .film-links a:hover { background:#dce6e0; transform:translateY(-2px) }
 .reading .film-links a { border:2px solid; background:white }
 @media(max-width:600px){.film-links h3 { width:100% }.film-links a { flex:1 1 170px }}
+
+.welcome,.group-note,.nutrition,.team-more { max-width:var(--text-width,76ch); margin-inline:auto }
+.welcome { text-align:center; padding-top:clamp(20px,3vw,48px) }
+.welcome p:last-child,.team-more p:last-child,.closing p:nth-last-child(2) { color:var(--deep); font-weight:650 }
+.copy h3,.explore h3 { margin-block:24px 12px; font-size:clamp(1.2rem,1.65vw,1.55rem) }
+.group-note { text-align:center; margin-top:28px }
+.day { padding:0; margin:16px 0 0; font-size:1.05rem }
+.day li { padding-left:22px }
+.day li:target,.day li:focus { color:var(--deep); font-weight:650 }
+.nutrition { max-width:900px; margin-top:36px; border-top:1px solid #b6c9c0; padding-top:8px }
+.team-more { grid-column:1/-1; max-width:86ch }
+.teachers { row-gap:32px }
+.invite p+p { margin-top:.8em }
+#meals,#languages { scroll-margin-top:20px }
+@media(max-width:760px) {
+  .welcome,.group-note { text-align:left }
+  .welcome h2 { text-align:center }
+  .teachers { row-gap:18px }
+}
