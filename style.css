@@ -961,7 +961,7 @@ html:not(.reading) .contacts { row-gap:24px }
   @keyframes glide { from { translate:-110px 45px; rotate:-24deg; opacity:0 } 65% { translate:8px -12px; rotate:8deg; opacity:1 } to { translate:0 2px; rotate:0deg } }
 }
 .film-title { margin:28px 0 16px; font-size:clamp(1.25rem,2vw,1.65rem) }
-.films { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px }
+.films { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(8px,2vw,18px) }
 .film-card {
   display:grid; position:relative; align-items:center; width:100%; min-width:0;
   grid-template-columns:76px 1fr; gap:3px 12px; padding-right:58px;
@@ -982,17 +982,12 @@ html:not(.reading) .contacts { row-gap:24px }
 .film-player video { display:block; clear:both; margin:auto; max-width:100%; width:auto; height:min(72dvh,148vw); aspect-ratio:9/16; background:#10241c; border-radius:16px }
 .film-player video::cue { font-size:.875rem; background:#10241ce6; color:white }
 .reading .film-card { border:2px solid; background:white }
-@media(min-width:761px) {
-  .films .film-card { grid-template-columns:1fr auto; grid-template-rows:1fr auto; gap:0 12px; padding:0; color:white; background:#203f36 }
-  .films .film-card img { grid-area:1/1/3/3; min-height:0; height:clamp(215px,23vw,325px) }
-  .films .film-card::before { content:""; position:absolute; inset:0; background:linear-gradient(transparent 32%,#10271c55 55%,#0a1e16ef) }
-  .films .film-card::after { top:18px; left:18px }
-  .films .film-card span,.films .film-card small { grid-row:2; z-index:1; align-self:end; margin:0; padding-bottom:18px }
-  .films .film-card span { grid-column:1; padding-left:18px; font-size:1.08rem }
-  .films .film-card small { grid-column:2; padding-right:18px }
-}
-@media(max-width:760px) {
-  .films { grid-template-columns:minmax(0,1fr); gap:10px }
+.films .film-card { display:block; padding:0; background:#203f36; color:white; border-radius:clamp(14px,3vw,22px) }
+.films .film-card img { width:100%; height:clamp(164px,46vw,325px); min-height:0 }
+.films .film-card::after { inset:50% auto auto 50%; margin:-21px 0 0 -21px }
+.films .film-card small { position:absolute; bottom:9px; right:9px; margin:0; padding:3px 9px; border-radius:20px; background:#10241cdb; color:white }
+@media(max-width:365px) {
+  .films .film-card::after { margin:-17px 0 0 -17px }
 }
 @media(max-width:365px) {
   .film-card { grid-template-columns:58px 1fr; column-gap:9px; padding-right:46px }
