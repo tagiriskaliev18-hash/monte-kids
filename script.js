@@ -534,7 +534,7 @@ function showPhoto(index) {
   const image = card.querySelector('img').cloneNode();
   image.loading = 'eager';
   viewer.querySelector('.album-image').replaceChildren(image);
-  viewer.querySelector('p').textContent = (photoIndex + 1) + ' / ' + photos.length + ' · ' + card.textContent;
+  viewer.querySelector('p').textContent = (photoIndex + 1) + ' / ' + photos.length;
 }
 photos.forEach((card, index) => card.addEventListener('click', () => {
   photoIndex = index;

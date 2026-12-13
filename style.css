@@ -34,8 +34,8 @@ svg { pointer-events:none }
 .skip { position:fixed; top:10px; left:10px; z-index:12; padding:12px; background:white; transform:translateY(-150%) }
 .skip:focus { transform:none }
 .wrap { width:min(87.5%, 1320px); margin-inline:auto }
-h1,h2,h3,h4,strong { font-family:var(--heading); font-weight:620; text-wrap:balance }
-p { color:var(--body); font-weight:430; font-size:clamp(1rem,1.25vw,1.18rem); line-height:1.62; text-wrap:pretty }
+h1,h2,h3,h4,strong { font-family:var(--heading); font-weight:560; text-wrap:balance }
+p { color:var(--body); font-weight:400; font-size:clamp(1rem,1.18vw,1.0625rem); line-height:1.65; text-wrap:pretty }
 .btn {
   --fill:var(--blue);
   color:white;
@@ -76,12 +76,12 @@ footer .brand img { width:94px; height:94px; border-radius:50% }
   transition:color .2s;
 }
 .location .icon { width:1.2em; height:1.2em; stroke-width:2.2 }
-h1 { font-size:clamp(3.5rem,5.65vw,5.38rem); font-weight:590; margin:clamp(22px,1.65vw,30px) 0 clamp(27px,2.15vw,38px); line-height:1; letter-spacing:-.045em }
+h1 { font-size:clamp(3.5rem,5.65vw,5.38rem); font-weight:550; margin:clamp(22px,1.65vw,30px) 0 clamp(27px,2.15vw,38px); line-height:1.08; letter-spacing:-.03em }
 h1>span:first-of-type { color:var(--blue) }
 .last-word { display:inline-block; position:relative }
 .underline { width:104%; height:.29em; left:-1%; position:absolute; bottom:-.195em; z-index:-1 }
 .heart { width:.76em; height:.76em; position:absolute; left:110%; top:.13em; color:var(--orange); transform:rotate(14deg) }
-.intro p { font-size:clamp(1.125rem,1.45vw,1.4rem); letter-spacing:-.012em; color:#294c40; line-height:1.5; max-width:23em; font-weight:450 }
+.intro p { font-size:clamp(1rem,1.32vw,1.25rem); letter-spacing:normal; color:#294c40; line-height:1.5; max-width:23em; font-weight:400 }
 .actions { display:flex; gap:14px; margin-top:clamp(25px,2.22vw,36px) }
 .hero-art { position:relative; width:105%; aspect-ratio:1.2; margin-left:-2%; isolation:isolate }
 .hero-photo { height:100%; width:100%; object-fit:cover; object-position:50% 8%; clip-path:url(#photo) }
@@ -137,7 +137,7 @@ h1>span:first-of-type { color:var(--blue) }
   #navigation a { font-size:1.08rem }
   #navigation a+a { border-top:1px solid #e6eee9 }
   .hero-art { margin-left:0; width:104%; aspect-ratio:1.02 }
-  h1 { font-size:5.88vw }
+  h1 { font-size:5.45vw }
   .intro p { font-size:1.025rem; max-width:22em }
   .actions .btn { padding-inline:15px; min-height:48px; font-size:.9rem }
   .plane { left:-6%; bottom:-12%; width:40% }
@@ -204,9 +204,9 @@ h1>span:first-of-type { color:var(--blue) }
 }
 
 /* Sections */
-h2 { font-size:clamp(2.3rem,3.7vw,3.65rem); line-height:1.08; letter-spacing:-.035em; margin-bottom:22px }
+h2 { font-size:clamp(2.1rem,3.3vw,3.2rem); line-height:1.16; letter-spacing:-.022em; margin-bottom:22px }
 h2 em { color:var(--blue); font-style:normal }
-h3 { font-size:clamp(1.7rem,2.35vw,2.4rem); letter-spacing:-.025em; line-height:1.2 }
+h3 { font-size:clamp(1.55rem,2.1vw,2.15rem); letter-spacing:-.025em; line-height:1.2 }
 .section { padding-block:clamp(80px,8vw,146px) }
 .split { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); align-items:center; gap:8% }
 .copy p + p, .closing p + p { margin-top:.85em }
@@ -226,7 +226,7 @@ h3 { font-size:clamp(1.7rem,2.35vw,2.4rem); letter-spacing:-.025em; line-height:
 .switch button { border-radius:40px; padding:14px 5px; font-size:1rem; font-weight:600; transition:color .2s,background .2s }
 .switch [aria-pressed=true] { background:var(--blue); color:white }
 details + details { border-top:1px solid #dbe6df }
-summary { cursor:pointer; list-style:none; display:flex; justify-content:space-between; gap:15px; align-items:center; font:850 clamp(1.1rem,1.4vw,1.33rem)/1.3 var(--heading); letter-spacing:-.018em; padding:18px 0 }
+summary { cursor:pointer; list-style:none; display:flex; justify-content:space-between; gap:15px; align-items:center; font:580 clamp(1rem,1.25vw,1.18rem)/1.45 var(--heading); letter-spacing:-.018em; padding:18px 0 }
 summary::-webkit-details-marker { display:none }
 summary:after {
   content:"";
@@ -331,7 +331,7 @@ dialog .btn { width:100%; margin-top:24px }
 #values { width:min(92%,685px) }
 #values h2 { padding-right:26px }
 dl { margin-bottom:0 }
-dt { font:850 1.25rem var(--heading); margin:18px 0 4px; letter-spacing:-.015em }
+dt { font:580 1.25rem var(--heading); margin:18px 0 4px; letter-spacing:-.015em }
 dd { margin:0 }
 .map-links { margin-top:22px; display:grid; gap:12px }
 .map-links a { display:block; border-radius:18px; font-weight:600; padding:18px; background:var(--sky); color:var(--deep); text-align:center }
@@ -453,7 +453,7 @@ html[lang=ru] h2 [lang=kk],html[lang=kk] h2 [lang=ru],.utilities .short { displa
 .sources a,#matches button { display:block; width:100%; text-align:left; padding:14px 0; border-bottom:1px solid #d8e4dc; line-height:1.4; font-weight:600; color:var(--deep) }
 .sources a:hover,#matches button:hover { text-decoration:underline; text-underline-offset:4px }
 .sources b { font-weight:600 }
-.sources span { display:block; margin-top:4px; color:var(--body); font-weight:450; font-size:.9rem }
+.sources span { display:block; margin-top:4px; color:var(--body); font-weight:400; font-size:.9rem }
 #official details[open] p { margin-top:0 }
 #official details summary { font-size:1.1rem }
 #search-status { font-weight:600; margin-top:22px }
@@ -629,7 +629,7 @@ body { overflow-wrap:anywhere }
 .location .age { padding-left:.65em; border-left:1px solid #b1c8bb; margin-left:.35em; white-space:nowrap; flex:none }
 summary { text-wrap:balance }
 .location .icon { flex:none }
-.hero-inner h1 { font-size:min(5.65vw,5.38rem,86px) }
+.hero-inner h1 { font-size:min(5.2vw,5rem,80px) }
 h2,h3,h4,summary,dialog label,.btn { hyphens:auto }
 .facts li,.facts li>div, .split>*, .group,.contacts>*,footer .wrap>* { min-width:0 }
 footer { container:footer / inline-size }
@@ -662,11 +662,11 @@ dialog .data { grid-template-columns:minmax(0,auto) minmax(0,1fr) }
 .reading .facts strong { font-size:1.125rem }
 .reading .location { background:white; color:var(--navy) }
 @media (min-width:761px) and (max-width:1020px) {
-  .hero-inner h1 { font-size:5.88vw }
+  .hero-inner h1 { font-size:5.45vw }
 }
 @media (max-width:760px) {
   .hero-inner h1 { font-size:min(10.7vw,4.1rem) }
-  .hero-inner .intro h1 { font-size:min(11.2vw,4.1rem,77px) }
+  .hero-inner .intro h1 { font-size:min(10.2vw,3.8rem,70px) }
   .group-info .btn { width:100% }
   .location { font-size:.86rem; text-align:center }
   .facts li { align-items:center }
@@ -763,8 +763,8 @@ dialog .data { grid-template-columns:minmax(0,auto) minmax(0,1fr) }
   .address { border:0; border-top:1px solid #b3c9bd; padding:24px 0 0 }
   .contacts { padding-inline:clamp(18px,4vw,28px) }
   .contacts h2 { font-size:min(7.6vw,2.1rem) }
-  h2 { font-size:min(7.8vw,2.4rem) }
-  h3 { font-size:min(7.5vw,2rem) }
+  h2 { font-size:min(7.1vw,2.2rem) }
+  h3 { font-size:min(6.6vw,1.85rem) }
   .closing .wrap div { width:100% }
   .closing .sun { position:static; width:min(24%,130px); margin:0 auto 18px }
   .closing .plane { display:none }
@@ -857,7 +857,6 @@ html:not(.reading) .address { background:linear-gradient(135deg,#ffffffde,#fffff
 .album-strip button:nth-child(3n+2) { background:#f4ede0 }
 .album-strip button:nth-child(3n) { background:#e1eae4 }
 .album-strip img { width:100%; height:auto; aspect-ratio:4/5; object-fit:cover; object-position:center 42%; border-radius:24px }
-.album-strip span { padding:14px 16px; font-weight:650; font-size:1rem; line-height:1.3; overflow-wrap:anywhere; max-width:100% }
 #viewer { width:min(94vw,54dvh + 60px); padding:12px; border-radius:26px }
 #viewer .dismiss { position:absolute; top:20px; right:20px; background:white; color:var(--navy) }
 .album-image img { width:100%; height:min(67dvh,140vw); object-fit:contain; background:#163028; border-radius:18px }
@@ -975,7 +974,7 @@ html:not(.reading) .contacts { row-gap:24px }
 .welcome p:last-child,.team-more p:last-child,.closing p:nth-last-child(2) { color:var(--deep); font-weight:650 }
 .copy h3,.explore h3 { margin-block:24px 12px; font-size:clamp(1.2rem,1.65vw,1.55rem) }
 .group-note { text-align:center; margin-top:28px }
-.day { padding:0; margin:16px 0 0; font-size:1.05rem }
+.day { padding:0; margin:16px 0 0; font-size:1rem }
 .day li { padding-left:22px }
 .day li:target,.day li:focus { color:var(--deep); font-weight:650 }
 .nutrition { max-width:900px; margin-top:36px; border-top:1px solid #b6c9c0; padding-top:8px }
